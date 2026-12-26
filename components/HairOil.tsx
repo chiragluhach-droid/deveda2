@@ -25,10 +25,12 @@ export default function HairOil() {
           <div className="lg:col-span-4">
             <p className="font-display text-3xl">{p.name}</p>
             <p className="mt-2 max-w-[36ch] leading-relaxed text-paper/75">No silicones. The card in the box lists every ingredient and how to use the oil.</p>
-            <p className="mt-5 text-lg font-semibold tabular-nums">
-              {inr(p.price)} <span className="font-normal text-paper/70">for {p.size}</span>
-            </p>
-            <AddToBag product={{ slug: p.slug, name: p.name }} onLeaf className="mt-5 max-w-[15rem]" />
+            <div className="mt-5 flex items-center gap-6">
+              <p className="text-lg font-semibold tabular-nums">
+                {inr(p.price)} <span className="font-normal text-paper/70">for {p.size}</span>
+              </p>
+              <AddToBag product={{ slug: p.slug, name: p.name }} onLeaf />
+            </div>
           </div>
         </div>
       </div>

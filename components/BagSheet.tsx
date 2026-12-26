@@ -48,7 +48,7 @@ export default function BagSheet() {
                       <p className="font-medium tabular-nums">{inr(p.price * qty)}</p>
                     </div>
                     <p className="mt-0.5 text-sm text-stone">{p.size}</p>
-                    <AddToBag product={p} className="mt-3 w-36" />
+                    <AddToBag product={p} className="mt-3" />
                   </div>
                 </li>
               ))}

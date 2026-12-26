@@ -23,7 +23,7 @@ export function Shelf({ list, className = "" }: { list: Product[]; className?: s
               <span className="mt-2 block text-lg font-semibold tabular-nums">{inr(p.price)}</span>
             </span>
           </Link>
-          <AddToBag product={{ slug: p.slug, name: p.name }} className="mx-auto mt-4 w-full max-w-[15rem] px-2.5 sm:px-4" />
+          <AddToBag product={{ slug: p.slug, name: p.name }} className="mx-auto mt-3.5" />
         </li>
       ))}
     </ul>

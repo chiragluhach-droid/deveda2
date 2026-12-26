@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import AddToBag from "@/components/AddToBag";
+import { AddToBagWide } from "@/components/AddToBag";
 import { bag, useBag } from "@/lib/bag";
 import { inr } from "@/lib/format";
 import { bySlug } from "@/lib/products";
@@ -19,7 +19,7 @@ export default function BuyBox({ slug }: { slug: string }) {
         {inr(p.price)} <span className="text-lg font-normal text-stone">for {p.size}</span>
       </p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <AddToBag product={p} />
+        <AddToBagWide product={p} />
         <button
           type="button"
           className="btn btn-line"

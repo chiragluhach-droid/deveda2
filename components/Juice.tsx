@@ -70,10 +70,12 @@ export default function Juice() {
             {juice.name}
           </Link>
           <p className="mt-2 text-stone">{juice.line}</p>
-          <p className="mt-4 text-lg font-semibold tabular-nums">
-            {inr(juice.price)} <span className="font-normal text-stone">for {juice.size}</span>
-          </p>
-          <AddToBag product={juice} className="mt-5 max-w-[15rem]" />
+          <div className="mt-5 flex items-center gap-6">
+            <p className="text-lg font-semibold tabular-nums">
+              {inr(juice.price)} <span className="font-normal text-stone">for {juice.size}</span>
+            </p>
+            <AddToBag product={juice} />
+          </div>
         </div>
       </div>
     </section>

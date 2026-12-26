@@ -22,9 +22,11 @@ export default function Shilajit() {
                 </span>
                 <span className="mt-4 block font-medium leading-snug">{p.name}</span>
                 <span className="mt-0.5 block text-sm text-stone">{p.size}</span>
-                <span className="mt-1.5 block font-semibold tabular-nums">{inr(p.price)}</span>
               </Link>
-              <AddToBag product={{ slug: p.slug, name: p.name }} className="mt-4 max-w-[14rem]" />
+              <div className="mt-2.5 flex items-center justify-between gap-2 sm:justify-start sm:gap-6">
+                <p className="font-semibold tabular-nums">{inr(p.price)}</p>
+                <AddToBag product={{ slug: p.slug, name: p.name }} />
+              </div>
             </li>
           ))}
         </ul>
