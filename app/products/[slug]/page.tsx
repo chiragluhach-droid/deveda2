@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import BuyBox from "@/components/BuyBox";
-import { Shelf } from "@/components/Range";
+import { ProductCard } from "@/components/Range";
 import { bySlug, products } from "@/lib/products";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -69,8 +69,12 @@ export default async function ProductPage({ params }: Params) {
       </div>
 
       <section className="wrap pb-24 pt-20 lg:pt-28">
-        <h2 className="mb-8 font-display text-3xl sm:text-4xl lg:mb-2">The rest of the range</h2>
-        <Shelf list={others} className="md:grid-cols-3" />
+        <h2 className="mb-8 font-display text-3xl sm:text-4xl lg:mb-8">More of our products</h2>
+        <ul className="-mx-5 flex gap-2.5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+          {others.map((x) => (
+            <ProductCard key={x.slug} p={x} className="w-[46%] shrink-0 sm:w-auto" />
+          ))}
+        </ul>
       </section>
     </>
   );

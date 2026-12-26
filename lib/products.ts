@@ -10,6 +10,8 @@ export type Product = {
   short: string;
   size: string;
   price: number;
+  /** The printed MRP, if higher than the price: shown crossed out. Leave it out if there is none. */
+  mrp?: number;
   image: { src: string; width: number; height: number };
   /** Height next to the tallest bottle (100), so the range stands at true-ish scale. */
   height: number;

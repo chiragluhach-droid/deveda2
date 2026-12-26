@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { bag, useBag } from "@/lib/bag";
 import type { Product } from "@/lib/products";
 import { shop } from "@/lib/shop";
@@ -98,6 +98,45 @@ export function AddToBagWide({ product, className = "" }: Props) {
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** The product card's outlined cart pill. It opens into − n + once the product is in the bag. */
+export function CartPill({ product, className = "" }: Props) {
+  const qty = useBag().qtyOf(product.slug);
+  const main = useRef<HTMLButtonElement>(null);
+  return (
+    <div role="group" aria-label={`${product.name} in your bag`} className={`flex h-9 shrink-0 items-center overflow-hidden rounded-full border-[1.5px] border-leaf text-leaf sm:h-10 ${className}`}>
+      {qty > 0 && (
+        <>
+          <button
+            type="button"
+            aria-label="One less"
+            onClick={() => {
+              if (qty === 1) main.current?.focus({ preventScroll: true });
+              bag.set(product.slug, qty - 1);
+            }}
+            className="grid h-full w-7 place-items-center transition-colors hover:bg-leaf/10 sm:w-9"
+          >
+            <Minus size={15} strokeWidth={2.2} aria-hidden />
+          </button>
+          <span aria-live="polite" className="w-5 text-center text-sm font-bold tabular-nums">
+            {qty}
+            <span className="sr-only"> in bag</span>
+          </span>
+        </>
+      )}
+      <button
+        ref={main}
+        type="button"
+        aria-label={qty ? "One more" : `Add ${product.name} to bag`}
+        disabled={qty >= shop.maxQty}
+        onClick={() => bag.add(product.slug)}
+        className={`grid h-full place-items-center transition-colors disabled:opacity-40 ${qty ? "w-7 hover:bg-leaf/10 sm:w-9" : "w-[3.25rem] hover:bg-leaf hover:text-paper sm:w-16"}`}
+      >
+        {qty ? <Plus size={15} strokeWidth={2.2} aria-hidden /> : <ShoppingCart size={18} strokeWidth={1.8} aria-hidden />}
+      </button>
     </div>
   );
 }

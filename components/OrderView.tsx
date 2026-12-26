@@ -97,7 +97,7 @@ export default function OrderView({ id }: { id: string }) {
       </div>
       <p className="mt-14 max-w-[60ch] text-[0.9375rem] text-stone">This is a demo shop for now, so nothing has been charged and nothing will be shipped.</p>
       <Link href="/#range" className="btn btn-line mt-6">
-        Back to the range
+        Back to our products
       </Link>
     </div>
   );

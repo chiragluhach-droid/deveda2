@@ -23,7 +23,7 @@ export default function Header() {
         <Logo className="text-leaf" />
         <nav aria-label="Main" className="hidden items-center gap-9 text-[0.9375rem] font-medium md:flex">
           <Link href="/#range" className="link decoration-transparent">
-            The range
+            Our products
           </Link>
           <Link href="/#juice" className="link decoration-transparent">
             Juice

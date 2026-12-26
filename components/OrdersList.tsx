@@ -16,7 +16,7 @@ export default function OrdersList() {
         <>
           <p className="mt-4 max-w-[46ch] text-lg text-stone">No orders from this phone or computer yet. When you place one, it will show up here.</p>
           <Link href="/#range" className="btn btn-leaf mt-8">
-            See the range
+            See our products
           </Link>
         </>
       )}

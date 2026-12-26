@@ -94,7 +94,7 @@ export default function Checkout() {
         <h1 className="h2">Your bag is empty</h1>
         <p className="mt-4 text-lg text-stone">Add something first, then come back here to pay.</p>
         <Link href="/#range" className="btn btn-leaf mt-8">
-          See the range
+          See our products
         </Link>
       </div>
     );

@@ -24,9 +24,9 @@ export default function BagSheet() {
 
         {lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-start gap-5 px-6 pb-12 pt-2">
-            <p className="max-w-[26ch] text-stone">Nothing in here yet. Add something from the range and it will wait for you.</p>
+            <p className="max-w-[26ch] text-stone">Nothing in here yet. Add something and it will wait for you.</p>
             <Link href="/#range" onClick={closeBag} className="btn btn-leaf">
-              See the range
+              See our products
             </Link>
           </div>
         ) : (
