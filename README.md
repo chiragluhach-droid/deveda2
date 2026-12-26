@@ -1,7 +1,7 @@
 # Dé Veda, version 2
 
 The `DeVeda` shop with a new hero (a full-colour studio set per product, with the ingredient's name
-in Hindi running behind it), a floating header and a free-delivery strip on top.
+in Hindi running behind it), and a free-delivery strip on top.
 
 ```bash
 npm install
