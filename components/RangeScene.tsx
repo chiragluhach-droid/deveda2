@@ -10,6 +10,7 @@ export default function RangeScene() {
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden bg-[#8A6A48]" style={{ "--deep": "40, 24, 10" } as CSSProperties}>
       <picture>
+        <source media="(max-width: 639.98px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
         <source media="(min-width: 640px)" srcSet={laptop.srcSet} sizes="100vw" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img {...phone} style={undefined} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_36%] sm:object-[85%_50%]" />

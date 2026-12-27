@@ -16,6 +16,8 @@ export default function WorldScene({ slug }: { slug: string }) {
     <div aria-hidden className="absolute inset-0 overflow-hidden" style={{ "--deep": w.deep, "--shift": `${(-w.productX / PHOTO.w) * 100}%`, backgroundColor: `rgb(${w.deep})` } as CSSProperties}>
       <div className="absolute inset-y-0 left-[73.5%] aspect-[3/2] h-full translate-x-[var(--shift)] sm:inset-0 sm:aspect-auto sm:translate-x-0">
         <picture>
+          {/* phones show the film instead, so they download nothing here */}
+          <source media="(max-width: 639.98px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
           <source media="(min-width: 640px)" srcSet={laptop.srcSet} sizes={laptop.sizes} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img {...phone} style={undefined} alt="" className="absolute inset-0 h-full w-full max-w-none sm:object-cover sm:object-[85%_50%]" />

@@ -1,37 +1,87 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
 import { bySlug } from "@/lib/products";
 
 const steps = [
-  { slug: "seabuckthorn-ashwagandha-juice", img: "pour", verb: "Pour", how: "Shake the bottle, then pour against the marks on its side." },
-  { slug: "shilajit-drops", img: "drop", verb: "Drop", how: "Measure it out with the dropper in the cap." },
-  { slug: "shilajit-gummies", img: "chew", verb: "Chew", how: "Two gummies a day. One jar lasts a month." },
-  { slug: "hair-oil", img: "massage", verb: "Massage", how: "Warm a little in your palms, work it into the scalp, then wash as usual." },
+  { slug: "seabuckthorn-ashwagandha-juice", img: "pour", verb: "Pour", how: "Shake the bottle, then pour against the marks on its side. They also show how much is left.", tags: ["300 ml", "Marked bottle"], card: "bg-[#B9480F]" },
+  { slug: "shilajit-drops", img: "drop", verb: "Drop", how: "Measure it out with the dropper in the cap. The serving size is on the carton.", tags: ["30 ml", "Dropper in the cap"], card: "bg-[#7E430D]" },
+  { slug: "shilajit-gummies", img: "chew", verb: "Chew", how: "Two gummies a day, with nothing to measure or mix. One jar lasts a month.", tags: ["60 gummies", "Two a day"], card: "bg-[#24160D]" },
+  { slug: "hair-oil", img: "massage", verb: "Massage", how: "Warm a little in your palms, work it into the scalp, then wash as usual.", tags: ["100 ml", "30 ingredients"], card: "bg-leaf" },
 ];
+const TILT = [-1, 0.8, -0.6, 0.7];
 
+/** One card per product. They stick as you scroll, so each lands on the last like a deck. */
 export default function HowToUse() {
+  const deck = useRef<HTMLUListElement>(null);
+
+  // Cards further down the pile shrink back a little as new ones land.
+  useEffect(() => {
+    const el = deck.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = Array.from(el.querySelectorAll<HTMLElement>("[data-card]"));
+    const n = cards.length;
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      cards.forEach((c, i) => {
+        const t = Math.min(1, Math.max(0, (p - i / n) / (1 - i / n)));
+        c.style.transform = `rotate(${TILT[i]}deg) scale(${1 - t * (n - 1 - i) * 0.035})`;
+      });
+    };
+    const on = () => (raf ||= requestAnimationFrame(draw));
+    draw();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+    };
+  }, []);
+
   return (
-    <section aria-labelledby="how-to-use" className="py-12 lg:py-20">
+    <section aria-labelledby="how-to-use" className="py-12 lg:py-24">
       <h2 id="how-to-use" className="wrap text-center font-display text-[1.625rem] leading-tight text-leaf sm:text-[2rem] lg:text-[2.375rem]">
         How to use
       </h2>
-      {/* phones swipe, with the next card peeking in; wider screens show all four */}
-      <ul className="mx-auto mt-5 flex max-w-[90rem] snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-10 lg:mt-10 lg:grid-cols-4 lg:px-16 [&::-webkit-scrollbar]:hidden">
-        {steps.map((s) => (
-          <li key={s.slug} className="w-[68%] shrink-0 snap-start sm:w-auto">
-            <Link href={`/products/${s.slug}`} className="group block">
-              <span className="relative block aspect-[4/5] overflow-hidden rounded-[1.25rem] sm:rounded-[1.75rem]">
-                <Image src={`/use/${s.img}.jpg`} alt="" fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 68vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/0 to-black/0" />
-                <span className="absolute bottom-3.5 left-4 font-display text-[1.875rem] leading-none text-paper sm:bottom-5 sm:left-5 lg:text-4xl">{s.verb}</span>
+      <ul ref={deck} className="wrap relative mt-6 lg:mt-12">
+        {steps.map((s, i) => (
+          <li key={s.slug} className="sticky mb-[5vh] last:mb-0 sm:mb-[8vh]" style={{ top: `calc(4.5rem + ${i * 0.8}rem)` }}>
+            <Link
+              data-card
+              href={`/products/${s.slug}`}
+              style={{ transform: `rotate(${TILT[i]}deg)` }}
+              className={`on-leaf group grid origin-top gap-4 overflow-hidden rounded-[1.75rem] p-3 text-paper shadow-[0_30px_60px_-36px_rgba(22,32,27,0.65)] sm:gap-8 sm:rounded-[2rem] sm:p-5 md:min-h-[24rem] md:grid-cols-12 lg:min-h-[28rem] lg:gap-12 ${s.card}`}
+            >
+              <span className="relative block aspect-[16/10] overflow-hidden rounded-[1.25rem] sm:rounded-[1.5rem] md:col-span-5 md:aspect-auto">
+                <Image src={`/use/${s.img}.jpg`} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_40%] transition-transform duration-1000 ease-out group-hover:scale-105" />
               </span>
-              <span className="mt-3 block px-1 text-[0.9375rem] font-medium leading-snug">{bySlug(s.slug)!.short}</span>
-              <span className="mt-1 block text-pretty px-1 text-sm leading-relaxed text-stone">{s.how}</span>
+              <span className="flex flex-col justify-end px-2 pb-3 md:col-span-7 md:py-6 md:pr-6">
+                <span className="text-sm font-medium text-paper/75 lg:text-base">{bySlug(s.slug)!.name}</span>
+                <span className="mt-1.5 block font-display text-[2.75rem] leading-none sm:text-6xl lg:mt-3 lg:text-[6rem]">{s.verb}</span>
+                <span className="mt-3 block max-w-[34rem] text-pretty text-[0.9375rem] leading-relaxed text-paper/85 lg:mt-5 lg:text-xl lg:leading-relaxed">{s.how}</span>
+                <span className="mt-4 flex flex-wrap items-center gap-2 lg:mt-7">
+                  {s.tags.map((t) => (
+                    <span key={t} className="rounded-full border border-paper/30 px-3 py-1 text-xs font-medium lg:px-4 lg:py-1.5 lg:text-sm">
+                      {t}
+                    </span>
+                  ))}
+                  <span aria-hidden className="ml-auto grid h-10 w-10 place-items-center rounded-full bg-paper text-ink transition-transform duration-300 group-hover:translate-x-1 lg:h-12 lg:w-12">
+                    <ArrowRight size={18} />
+                  </span>
+                </span>
+              </span>
             </Link>
           </li>
         ))}
       </ul>
-      <p className="wrap mt-7 text-center text-[0.8125rem] leading-relaxed text-stone">Serving sizes are printed on each carton. If you are pregnant, nursing or on medication, ask your doctor first.</p>
+      <p className="wrap mt-8 text-center text-[0.8125rem] leading-relaxed text-stone lg:mt-12">Serving sizes are printed on each carton. If you are pregnant, nursing or on medication, ask your doctor first.</p>
     </section>
   );
 }

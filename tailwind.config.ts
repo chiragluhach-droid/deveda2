@@ -21,6 +21,7 @@ const config: Config = {
         sans: ["var(--font-figtree)", "system-ui", "sans-serif"],
         rozha: ["var(--font-rozha)", "Georgia", "serif"], // hero only
         albert: ["var(--font-albert)", "system-ui", "sans-serif"], // hero only
+        archivo: ["var(--font-archivo)", "system-ui", "sans-serif"], // phone hero only
         display: ["var(--font-marcellus)", "Georgia", "serif"],
       },
     },
