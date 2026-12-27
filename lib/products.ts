@@ -1,6 +1,6 @@
 /*
  * THE RANGE. Names, sizes and ingredients come from the packs.
- * PRICES ARE PLACEHOLDERS: set the real ones here (₹, whole rupees).
+ * The three juices have real prices. THE OTHER PRICES ARE PLACEHOLDERS: set the real ones here (₹, whole rupees).
  */
 
 export type Product = {
@@ -38,8 +38,7 @@ export const products: Product[] = [
     name: "Seabuckthorn Ashwagandha Juice",
     short: "Ashwagandha juice",
     size: "300 ml",
-    price: 899,
-    mrp: 1099, // PLACEHOLDER: use the MRP printed on the pack
+    price: 999, // the MRP, given by the client
     image: { src: "/products/seabuckthorn-ashwagandha-juice.webp", width: 409, height: 1700 },
     height: 100,
     tint: "#FBE8D3",
@@ -92,8 +91,7 @@ export const products: Product[] = [
     name: "Seabuckthorn Juice",
     short: "Seabuckthorn juice",
     size: "300 ml",
-    price: 899, // PLACEHOLDER
-    mrp: 1099, // PLACEHOLDER: use the MRP printed on the pack
+    price: 899, // the MRP, given by the client
     image: { src: "/products/seabuckthorn-juice.webp", width: 409, height: 1700 },
     height: 100,
     tint: "#FBE8D3",
@@ -108,8 +106,7 @@ export const products: Product[] = [
     name: "Seabuckthorn with Honey Juice",
     short: "Seabuckthorn honey juice",
     size: "300 ml",
-    price: 899, // PLACEHOLDER
-    mrp: 1099, // PLACEHOLDER: use the MRP printed on the pack
+    price: 939, // the MRP, given by the client
     image: { src: "/products/seabuckthorn-honey-juice.webp", width: 409, height: 1700 },
     height: 100,
     tint: "#FBECC8",
