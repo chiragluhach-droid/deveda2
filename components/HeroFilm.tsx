@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-/** The phone hero: one film from the mountain to the shelf, filling the screen behind the header. */
+/** The phone hero: one film from the berry to the people who use it, filling the screen behind the header. */
 export default function HeroFilm() {
   const film = useRef<HTMLVideoElement>(null);
 
@@ -19,11 +19,11 @@ export default function HeroFilm() {
 
   return (
     <section aria-label="Dé Veda" className="on-leaf relative isolate flex h-[calc(100svh-2.375rem)] max-h-[54rem] min-h-[30rem] flex-col justify-end overflow-hidden bg-[#141A1C] text-white sm:hidden">
-      <video ref={film} poster="/video/hero-phone.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden tabIndex={-1} className="absolute inset-0 -z-20 h-full w-full object-cover">
-        <source src="/video/hero-phone.mp4" type="video/mp4" media="(max-width: 639.98px)" />
+      <video ref={film} poster="/video/hero-phone-3.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden tabIndex={-1} className="absolute inset-0 -z-20 h-full w-full object-cover">
+        <source src="/video/hero-phone-3.mp4" type="video/mp4" media="(max-width: 639.98px)" />
       </video>
       {/* dark where the header and words sit, with a low green and gold glow along the bottom */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.5),transparent_20%,transparent_46%,rgba(0,0,0,.72)_80%,rgba(0,0,0,.85))]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.62),transparent_22%,transparent_42%,rgba(0,0,0,.76)_76%,rgba(0,0,0,.88))]" />
       <div aria-hidden className="absolute inset-x-[-20%] bottom-[-7rem] -z-10 h-[15rem] bg-[radial-gradient(closest-side_at_32%_50%,rgba(20,110,76,.85),transparent),radial-gradient(closest-side_at_68%_55%,rgba(205,140,40,.7),transparent)] blur-2xl" />
 
       <div className="px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))]">

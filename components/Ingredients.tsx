@@ -22,7 +22,7 @@ const COPIES = 4; // the row repeats, so it can run on without an end
 export default function Ingredients() {
   return (
     <section aria-labelledby="made-with" className="pt-5 max-sm:bg-[#0B0D0C] max-sm:pb-7 max-sm:pt-8 max-sm:text-white lg:pt-14">
-      <h2 id="made-with" className="shout wrap text-center font-display text-base leading-tight text-leaf max-sm:text-white max-sm:[--shout:2.5rem] sm:text-xl lg:text-[2.375rem]">
+      <h2 id="made-with" className="shout wrap text-center font-display text-base leading-tight text-leaf max-sm:text-white max-sm:[--shout:2.25rem] max-sm:[word-spacing:0.14em] sm:text-xl lg:text-[2.375rem]">
         Made with
       </h2>
       <div className="mt-3 max-sm:mt-5 overflow-x-auto overflow-y-hidden pb-1 [scrollbar-width:none] lg:mt-9 [&::-webkit-scrollbar]:hidden">
