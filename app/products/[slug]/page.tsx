@@ -13,7 +13,7 @@ export const generateStaticParams = () => products.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = bySlug((await params).slug);
   if (!p) return {};
-  return { title: p.name, description: `${p.line} ${p.size}.`, openGraph: { title: p.name, description: p.line, images: [{ url: p.photos[0].src, width: p.photos[0].width, height: p.photos[0].height }] } };
+  return { title: p.name, description: `${p.line} ${p.size}.`, openGraph: { title: p.name, description: p.line, images: [p.photos[0] ?? p.image].map((x) => ({ url: x.src, width: x.width, height: x.height })) } };
 }
 
 export default async function ProductPage({ params }: Params) {
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: Params) {
           </div>
         </div>
 
-        <div className={`grid gap-3 sm:gap-5 lg:col-span-7 ${p.photos.length > 1 ? "sm:grid-cols-2" : ""}`}>
+        <div className={`${p.photos.length ? "" : "hidden"} grid gap-3 sm:gap-5 lg:col-span-7 ${p.photos.length > 1 ? "sm:grid-cols-2" : ""}`}>
           {p.photos.map((x) => (
             <div key={x.src} className={`relative overflow-hidden rounded-[1.25rem] sm:rounded-[2rem] ${p.photos.length > 1 ? "aspect-[4/5]" : "aspect-[4/5] sm:aspect-[5/4]"}`}>
               <Image src={x.src} alt={x.alt} fill sizes={p.photos.length > 1 ? "(min-width: 1024px) 28vw, 100vw" : "(min-width: 1024px) 56vw, 100vw"} className="object-cover object-[50%_58%]" />
@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: Params) {
 
       <section className="wrap pb-24 pt-20 lg:pt-28">
         <h2 className="mb-8 font-display text-3xl sm:text-4xl lg:mb-8">More of our products</h2>
-        <ul className="-mx-5 flex gap-2.5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <ul className="-mx-5 flex gap-2.5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-5 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           {others.map((x) => (
             <ProductCard key={x.slug} p={x} className="w-[46%] shrink-0 sm:w-auto" />
           ))}

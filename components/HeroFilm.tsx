@@ -18,7 +18,7 @@ export default function HeroFilm() {
   }, []);
 
   return (
-    <section aria-label="Dé Veda" className="on-leaf relative isolate flex h-[calc(100svh-1.75rem)] max-h-[54rem] min-h-[30rem] flex-col justify-end overflow-hidden bg-[#141A1C] text-white sm:hidden">
+    <section aria-label="Dé Veda" className="on-leaf relative isolate flex h-[calc(100svh-2.375rem)] max-h-[54rem] min-h-[30rem] flex-col justify-end overflow-hidden bg-[#141A1C] text-white sm:hidden">
       <video ref={film} poster="/video/hero-phone.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden tabIndex={-1} className="absolute inset-0 -z-20 h-full w-full object-cover">
         <source src="/video/hero-phone.mp4" type="video/mp4" media="(max-width: 639.98px)" />
       </video>

@@ -9,6 +9,8 @@ type Piece = { src: string; w: number; h: number; left: number; width: number; r
 /** How each product stands in its card: its height, and what lies beside it (all in %). */
 const SCENE: Record<string, { height: number; panel: string; pieces: Piece[] }> = {
   "seabuckthorn-ashwagandha-juice": { height: 100, panel: "#FBE9D8, #F6D9BF", pieces: [{ src: "cluster", w: 634, h: 360, left: 9, width: 35 }] },
+  "seabuckthorn-juice": { height: 100, panel: "#FDE6CF, #F8CFA6", pieces: [{ src: "cluster", w: 634, h: 360, left: 9, width: 35 }] },
+  "seabuckthorn-honey-juice": { height: 100, panel: "#FDF0CF, #F5DB9C", pieces: [{ src: "cluster", w: 634, h: 360, left: 9, width: 35 }] },
   "shilajit-drops": {
     height: 88, panel: "#F3EADB, #E6D5BA",
     pieces: [
@@ -76,7 +78,7 @@ export default function Range() {
   return (
     <section id="range" className="wrap pb-12 pt-12 lg:pb-16 lg:pt-20">
       <h2 className="mb-5 text-center font-display text-[1.625rem] leading-tight text-leaf sm:text-[2rem] lg:mb-8 lg:text-[2.375rem]">Our Products</h2>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {products.map((p) => (
           <ProductCard key={p.slug} p={p} />
         ))}

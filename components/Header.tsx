@@ -13,7 +13,7 @@ export default function Header() {
   const [lifted, setLifted] = useState(false);
 
   useEffect(() => {
-    const on = () => setLifted(window.scrollY > 32);
+    const on = () => setLifted(window.scrollY > 38);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);

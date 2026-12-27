@@ -14,7 +14,7 @@ const HOLD = 3400; // ms each world stays
 // The first slide is the whole range together; then one per product (the drops have no slide of their own).
 const slides = [
   { slug: "range", href: "#range", label: "All", title: "Our products", note: "Juice, shilajit and hair oil", strip: "#4A3018" },
-  ...products.filter((p) => p.slug !== "shilajit-drops").map((p) => ({ slug: p.slug, href: `/products/${p.slug}`, label: worlds[p.slug].verb, title: p.short, note: `${p.size}, ${inr(p.price)}`, strip: worlds[p.slug].strip })),
+  ...products.filter((p) => worlds[p.slug] && p.slug !== "shilajit-drops").map((p) => ({ slug: p.slug, href: `/products/${p.slug}`, label: worlds[p.slug].verb, title: p.short, note: `${p.size}, ${inr(p.price)}`, strip: worlds[p.slug].strip })),
 ];
 
 type View = { i: number; prev: number; last: number };

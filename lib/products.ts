@@ -53,6 +53,39 @@ export const products: Product[] = [
     ],
   },
   {
+    slug: "seabuckthorn-juice",
+    name: "Seabuckthorn Juice",
+    short: "Seabuckthorn juice",
+    size: "300 ml",
+    price: 899, // PLACEHOLDER
+    mrp: 1099, // PLACEHOLDER: use the MRP printed on the pack
+    image: { src: "/products/seabuckthorn-juice.webp", width: 409, height: 1700 },
+    height: 100,
+    tint: "#FBE8D3",
+    line: "Sharp, bright orange berries on their own.",
+    about: "Seabuckthorn is a small, sour, bright orange berry. This is the plain juice, without ashwagandha or honey.",
+    contains: ["Seabuckthorn"],
+    use: "Shake the bottle, then pour against the marks on its side. The serving size is on the carton.",
+    photos: [],
+  },
+  {
+    slug: "seabuckthorn-honey-juice",
+    name: "Seabuckthorn with Honey Juice",
+    short: "Seabuckthorn honey juice",
+    size: "300 ml",
+    price: 899, // PLACEHOLDER
+    mrp: 1099, // PLACEHOLDER: use the MRP printed on the pack
+    image: { src: "/products/seabuckthorn-honey-juice.webp", width: 409, height: 1700 },
+    height: 100,
+    tint: "#FBECC8",
+    line: "Sharp orange berries, softened with honey.",
+    about: "Seabuckthorn is a small, sour, bright orange berry. Here it is paired with honey, for a rounder taste.",
+    contains: ["Seabuckthorn", "Honey"],
+    use: "Shake the bottle, then pour against the marks on its side. The serving size is on the carton.",
+    note: "Contains honey, so not for babies under one.",
+    photos: [],
+  },
+  {
     slug: "shilajit-drops",
     name: "Shilajit Drops",
     short: "Shilajit drops",

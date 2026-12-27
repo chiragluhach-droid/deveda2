@@ -7,10 +7,10 @@ import { ArrowRight } from "lucide-react";
 import { bySlug } from "@/lib/products";
 
 const steps = [
-  { slug: "seabuckthorn-ashwagandha-juice", img: "pour", verb: "Pour", how: "Shake the bottle, then pour against the marks on its side. They also show how much is left.", tags: ["300 ml", "Marked bottle"], card: "bg-[#B9480F]" },
-  { slug: "shilajit-drops", img: "drop", verb: "Drop", how: "Measure it out with the dropper in the cap. The serving size is on the carton.", tags: ["30 ml", "Dropper in the cap"], card: "bg-[#7E430D]" },
-  { slug: "shilajit-gummies", img: "chew", verb: "Chew", how: "Two gummies a day, with nothing to measure or mix. One jar lasts a month.", tags: ["60 gummies", "Two a day"], card: "bg-[#24160D]" },
-  { slug: "hair-oil", img: "massage", verb: "Massage", how: "Warm a little in your palms, work it into the scalp, then wash as usual.", tags: ["100 ml", "30 ingredients"], card: "bg-leaf" },
+  { slug: "seabuckthorn-ashwagandha-juice", verb: "Pour", how: "Shake the bottle, then pour against the marks on its side. They also show how much is left.", tags: ["300 ml", "Marked bottle"], card: "bg-[#B9480F]" },
+  { slug: "shilajit-drops", verb: "Drop", how: "Measure it out with the dropper in the cap. The serving size is on the carton.", tags: ["30 ml", "Dropper in the cap"], card: "bg-[#7E430D]" },
+  { slug: "shilajit-gummies", verb: "Chew", how: "Two gummies a day, with nothing to measure or mix. One jar lasts a month.", tags: ["60 gummies", "Two a day"], card: "bg-[#24160D]" },
+  { slug: "hair-oil", verb: "Massage", how: "Warm a little in your palms, work it into the scalp, then wash as usual.", tags: ["100 ml", "30 ingredients"], card: "bg-leaf" },
 ];
 const TILT = [-1, 0.8, -0.6, 0.7];
 
@@ -59,8 +59,8 @@ export default function HowToUse() {
               style={{ transform: `rotate(${TILT[i]}deg)` }}
               className={`on-leaf group grid origin-top gap-4 overflow-hidden rounded-[1.75rem] p-3 text-paper shadow-[0_30px_60px_-36px_rgba(22,32,27,0.65)] sm:gap-8 sm:rounded-[2rem] sm:p-5 md:min-h-[24rem] md:grid-cols-12 lg:min-h-[28rem] lg:gap-12 ${s.card}`}
             >
-              <span className="relative block aspect-[16/10] overflow-hidden rounded-[1.25rem] sm:rounded-[1.5rem] md:col-span-5 md:aspect-auto">
-                <Image src={`/use/${s.img}.jpg`} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_40%] transition-transform duration-1000 ease-out group-hover:scale-105" />
+              <span className="relative block aspect-[5/4] overflow-hidden rounded-[1.25rem] sm:rounded-[1.5rem] md:col-span-5 md:aspect-auto">
+                <Image src={`/hero/${s.slug}.jpg`} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-right transition-transform duration-1000 ease-out group-hover:scale-105" />
               </span>
               <span className="flex flex-col justify-end px-2 pb-3 md:col-span-7 md:py-6 md:pr-6">
                 <span className="text-sm font-medium text-paper/75 lg:text-base">{bySlug(s.slug)!.name}</span>

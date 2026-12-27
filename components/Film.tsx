@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { products } from "@/lib/products";
+import { worlds } from "@/lib/worlds";
 
 /** Plays only while on screen, and isn't downloaded until it is close. */
 function Clip({ name, className, paused = false, onTime }: { name: string; className: string; paused?: boolean; onTime?: (t: number) => void }) {
@@ -35,6 +36,8 @@ function Clip({ name, className, paused = false, onTime }: { name: string; class
   );
 }
 
+/** The products that have a clip. */
+const filmed = products.filter((p) => worlds[p.slug]);
 /** When each product comes on in film.mp4, in seconds. */
 const CUES = [0, 2.1, 3.85, 5.95];
 
@@ -42,7 +45,7 @@ const CUES = [0, 2.1, 3.85, 5.95];
 export default function Film() {
   const [n, setN] = useState(0);
   const [paused, setPaused] = useState(false); // still pictures for people who ask for less motion
-  const now = products[n];
+  const now = filmed[n];
 
   useEffect(() => setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
 
@@ -59,7 +62,7 @@ export default function Film() {
       </div>
 
       <div className="relative hidden grid-cols-4 sm:grid">
-        {products.map((p) => (
+        {filmed.map((p) => (
           <Link key={p.slug} href={`/products/${p.slug}`} className="group relative block h-[clamp(24rem,72svh,42rem)] overflow-hidden">
             <Clip name={p.slug} paused={paused} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
             <span className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 via-transparent p-5 lg:p-7">
