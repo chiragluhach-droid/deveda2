@@ -12,7 +12,7 @@ export default function Strip() {
   const messages = ["Pay by UPI, card or cash on delivery", shop.tagline, delivery];
 
   return (
-    <div className="overflow-hidden bg-leaf text-paper">
+    <div className="overflow-hidden bg-black text-white">
       <p role="status" className="sr-only">
         {delivery}
       </p>
@@ -36,7 +36,7 @@ function Round({ messages }: { messages: string[] }) {
   return messages.map((m, i) => (
     <span key={i} className="flex shrink-0 items-center whitespace-nowrap text-xs font-medium">
       {m}
-      <span className="mx-6 h-1 w-1 rounded-full bg-foil" />
+      <span className="mx-6 h-1 w-1 rounded-full bg-white" />
     </span>
   ));
 }
