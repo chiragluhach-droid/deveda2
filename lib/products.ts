@@ -39,6 +39,7 @@ export const products: Product[] = [
     short: "Ashwagandha juice",
     size: "300 ml",
     price: 899,
+    mrp: 1099, // PLACEHOLDER: use the MRP printed on the pack
     image: { src: "/products/seabuckthorn-ashwagandha-juice.webp", width: 409, height: 1700 },
     height: 100,
     tint: "#FBE8D3",
@@ -57,6 +58,7 @@ export const products: Product[] = [
     short: "Shilajit drops",
     size: "30 ml",
     price: 999,
+    mrp: 1199, // PLACEHOLDER: use the MRP printed on the pack
     image: { src: "/products/shilajit-drops.webp", width: 397, height: 1132 },
     height: 62,
     tint: "#EADFCB",
@@ -72,6 +74,7 @@ export const products: Product[] = [
     short: "Shilajit gummies",
     size: "60 gummies",
     price: 899,
+    mrp: 1099, // PLACEHOLDER: use the MRP printed on the pack
     image: { src: "/products/shilajit-gummies.webp", width: 693, height: 757 },
     height: 44,
     tint: "#EADFCB",
@@ -90,6 +93,7 @@ export const products: Product[] = [
     short: "Hair oil",
     size: "100 ml",
     price: 699,
+    mrp: 849, // PLACEHOLDER: use the MRP printed on the pack
     image: { src: "/products/hair-oil.webp", width: 419, height: 1200 },
     height: 66,
     tint: "#DAE8DE",

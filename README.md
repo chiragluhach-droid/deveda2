@@ -16,9 +16,8 @@ npm run dev     # http://localhost:3500
 | Free-delivery amount (also shown in the top strip), delivery charge, phone, WhatsApp, email, Instagram | `lib/shop.ts` |
 | The four labels (Drink, Drop, Chew, Massage), Hindi words, colours | `lib/worlds.ts` |
 | How long each product stays in the hero | `HOLD` in `components/Hero.tsx` |
-| Questions and answers | `components/Questions.tsx` |
 
-The studio sets are pictures in `public/worlds`. If a product photo changes, they need to be made again.
+The hero pictures are in `public/hero` (see `lib/worlds.ts`). If one changes, its wide version needs to be made again.
 
 ## Payments are a demo
 

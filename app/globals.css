@@ -100,14 +100,7 @@
 
 /* Hero: text stays readable on every set, its own colour deepened behind the words. */
 .shade {
-  background: linear-gradient(180deg, rgba(var(--deep), 0.82), rgba(var(--deep), 0.46) 20%, rgba(var(--deep), 0) 41%, rgba(var(--deep), 0) 72%, rgba(var(--deep), 0.72));
-}
-@media (min-width: 640px) {
-  .shade {
-    background:
-      linear-gradient(0deg, rgba(var(--deep), 0.4), rgba(var(--deep), 0) 26%),
-      linear-gradient(90deg, rgba(var(--deep), 0.82), rgba(var(--deep), 0.6) 26%, rgba(var(--deep), 0) 62%);
-  }
+  background: linear-gradient(90deg, rgba(var(--deep), 0.66), rgba(var(--deep), 0.42) 30%, rgba(var(--deep), 0) 60%);
 }
 
 /* ───────── Dialogs: the bag and the payment sheet ───────── */
@@ -209,14 +202,20 @@ dialog.sheet[open]::backdrop {
     transform: translateX(-14%);
   }
 }
-@keyframes word {
-  from {
-    transform: translateX(9%);
-  }
-}
 @keyframes fill {
   from {
     transform: scaleX(0);
+  }
+}
+/* The strip above the header, and the ingredients row */
+@keyframes pass {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
   }
 }
 @keyframes turn {

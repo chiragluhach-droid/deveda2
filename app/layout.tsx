@@ -10,8 +10,8 @@ import { shop } from "@/lib/shop";
 
 // Marcellus carries the same flared Roman capitals as the packs; Figtree does the reading.
 const marcellus = Marcellus({ variable: "--font-marcellus", weight: "400", subsets: ["latin", "latin-ext"], display: "swap" });
-// The hero has its own pair: Rozha One draws Latin and Devanagari as one family.
-const rozha = Rozha_One({ variable: "--font-rozha", weight: "400", subsets: ["latin", "devanagari"], display: "swap" });
+// The hero has its own pair: Rozha One for the headline, Albert Sans for the rest.
+const rozha = Rozha_One({ variable: "--font-rozha", weight: "400", subsets: ["latin"], display: "swap" });
 const albert = Albert_Sans({ variable: "--font-albert", subsets: ["latin", "latin-ext"], display: "swap" });
 const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin", "latin-ext"], display: "swap" });
 

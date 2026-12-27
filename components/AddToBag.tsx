@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Minus, Plus, ShoppingCart } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { bag, useBag } from "@/lib/bag";
 import type { Product } from "@/lib/products";
 import { shop } from "@/lib/shop";
@@ -107,7 +107,7 @@ export function CartPill({ product, className = "" }: Props) {
   const qty = useBag().qtyOf(product.slug);
   const main = useRef<HTMLButtonElement>(null);
   return (
-    <div role="group" aria-label={`${product.name} in your bag`} className={`flex h-9 shrink-0 items-center overflow-hidden rounded-full border-[1.5px] border-leaf text-leaf sm:h-10 ${className}`}>
+    <div role="group" aria-label={`${product.name} in your bag`} className={`flex h-8 shrink-0 items-center overflow-hidden rounded-full border-[1.5px] border-leaf text-leaf sm:h-9 ${className}`}>
       {qty > 0 && (
         <>
           <button
@@ -117,7 +117,7 @@ export function CartPill({ product, className = "" }: Props) {
               if (qty === 1) main.current?.focus({ preventScroll: true });
               bag.set(product.slug, qty - 1);
             }}
-            className="grid h-full w-7 place-items-center transition-colors hover:bg-leaf/10 sm:w-9"
+            className="grid h-full w-7 place-items-center active:opacity-60 sm:w-9"
           >
             <Minus size={15} strokeWidth={2.2} aria-hidden />
           </button>
@@ -133,9 +133,9 @@ export function CartPill({ product, className = "" }: Props) {
         aria-label={qty ? "One more" : `Add ${product.name} to bag`}
         disabled={qty >= shop.maxQty}
         onClick={() => bag.add(product.slug)}
-        className={`grid h-full place-items-center transition-colors disabled:opacity-40 ${qty ? "w-7 hover:bg-leaf/10 sm:w-9" : "w-[3.25rem] hover:bg-leaf hover:text-paper sm:w-16"}`}
+        className={`grid h-full place-items-center transition-colors disabled:opacity-40 ${qty ? "w-7 active:opacity-60 sm:w-9" : "w-9 bg-leaf text-paper hover:bg-leaf-deep sm:w-12"}`}
       >
-        {qty ? <Plus size={15} strokeWidth={2.2} aria-hidden /> : <ShoppingCart size={18} strokeWidth={1.8} aria-hidden />}
+        <Plus size={qty ? 15 : 18} strokeWidth={2.2} aria-hidden />
       </button>
     </div>
   );
