@@ -24,7 +24,7 @@ export default function HeroFilm() {
       </video>
       {/* dark where the header and words sit, with a low green and gold glow along the bottom */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.62),transparent_22%,transparent_42%,rgba(0,0,0,.76)_76%,rgba(0,0,0,.88))]" />
-      <div aria-hidden className="absolute inset-x-[-20%] bottom-[-7rem] -z-10 h-[15rem] bg-[radial-gradient(closest-side_at_32%_50%,rgba(20,110,76,.85),transparent),radial-gradient(closest-side_at_68%_55%,rgba(205,140,40,.7),transparent)] blur-2xl" />
+      <div aria-hidden className="absolute inset-x-[-20%] bottom-[-8.5rem] -z-10 h-[15rem] bg-[radial-gradient(closest-side_at_32%_50%,rgba(20,110,76,.6),transparent),radial-gradient(closest-side_at_68%_55%,rgba(205,140,40,.48),transparent)] blur-2xl" />
 
       <div className="px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))]">
         <h1>
