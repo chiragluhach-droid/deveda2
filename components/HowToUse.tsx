@@ -1,16 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
+import ScrubFrames from "@/components/ScrubFrames";
 import { bySlug } from "@/lib/products";
 
 const steps = [
-  { slug: "seabuckthorn-ashwagandha-juice", verb: "Pour", how: "Shake the bottle, then pour against the marks on its side. They also show how much is left.", tags: ["300 ml", "Marked bottle"], card: "#B9480F" },
-  { slug: "shilajit-drops", verb: "Drop", how: "Measure it out with the dropper in the cap. The serving size is on the carton.", tags: ["30 ml", "Dropper in the cap"], card: "#7E430D" },
-  { slug: "shilajit-gummies", verb: "Chew", how: "Two gummies a day, with nothing to measure or mix. One jar lasts a month.", tags: ["60 gummies", "Two a day"], card: "#24160D" },
-  { slug: "hair-oil", verb: "Massage", how: "Warm a little in your palms, work it into the scalp, then wash as usual.", tags: ["100 ml", "30 ingredients"], card: "#0F4A36" },
+  { slug: "seabuckthorn-ashwagandha-juice", verb: "Pour", film: "pour", how: "Shake the bottle, then pour against the marks on its side. They also show how much is left.", tags: ["300 ml", "Marked bottle"], card: "#B9480F" },
+  { slug: "shilajit-drops", verb: "Drop", film: "drop-water", how: "Measure it out with the dropper in the cap. The serving size is on the carton.", tags: ["30 ml", "Dropper in the cap"], card: "#7E430D" },
+  { slug: "shilajit-gummies", verb: "Chew", film: "chew-man", how: "Two gummies a day, with nothing to measure or mix. One jar lasts a month.", tags: ["60 gummies", "Two a day"], card: "#24160D" },
+  { slug: "hair-oil", verb: "Massage", film: "massage-hair", how: "Warm a little in your palms, work it into the scalp, then wash as usual.", tags: ["100 ml", "30 ingredients"], card: "#0F4A36" },
 ];
 const TILT = [-1, 0.8, -0.6, 0.7];
 
@@ -59,8 +59,8 @@ export default function HowToUse() {
               style={{ transform: `rotate(${TILT[i]}deg)`, backgroundColor: s.card }}
               className={`on-leaf group grid origin-top gap-4 overflow-hidden rounded-[1.75rem] p-3 text-paper max-sm:gap-0 max-sm:rounded-none max-sm:p-0 shadow-[0_30px_60px_-36px_rgba(22,32,27,0.65)] sm:gap-8 sm:rounded-[2rem] sm:p-5 md:min-h-[24rem] md:grid-cols-12 lg:min-h-[28rem] lg:gap-12`}
             >
-              <span className="relative block aspect-[5/4] overflow-hidden rounded-[1.25rem] max-sm:rounded-none sm:rounded-[1.5rem] md:col-span-5 md:aspect-auto">
-                <Image src={`/hero/${s.slug}.jpg`} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-right transition-transform duration-1000 ease-out group-hover:scale-105" />
+              <span className="relative block aspect-[10/9] overflow-hidden rounded-[1.25rem] max-sm:rounded-none sm:rounded-[1.5rem] md:col-span-5 md:aspect-auto">
+                <ScrubFrames name={s.film} className="absolute inset-0 h-full w-full object-cover" />
                 {/* on phones the photo melts into the card */}
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 sm:hidden" style={{ background: `linear-gradient(transparent, ${s.card})` }} />
               </span>

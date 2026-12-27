@@ -15,7 +15,7 @@ export default function Footer() {
 
   return (
     <footer className="on-leaf bg-leaf text-paper">
-      <div className="wrap pb-24 pt-10 sm:pb-20 lg:pt-14">
+      <div className="foot wrap pb-5 pt-10 lg:pt-14">
         <div className="flex flex-col items-center text-center">
           <Link href="/" aria-label="Dé Veda, home" className="flex flex-col items-center">
             <span aria-hidden className="emblem h-20 w-[5.65rem] text-foil lg:h-24 lg:w-[6.8rem]" />
@@ -71,7 +71,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-8 text-center text-[0.8125rem] text-paper/60">© {new Date().getFullYear()} Dé Veda</p>
+        <p className="mt-6 text-center text-[0.8125rem] text-paper/60">© {new Date().getFullYear()} Dé Veda</p>
       </div>
     </footer>
   );

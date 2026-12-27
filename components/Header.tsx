@@ -19,8 +19,9 @@ export default function Header() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
-  // On phones the home page opens on a film that runs up behind the header.
-  const home = usePathname() === "/";
+  // On phones the home and product pages open on a picture that runs up behind the header.
+  const path = usePathname();
+  const home = path === "/" || path.startsWith("/products/");
   const clear = home && !lifted;
 
   return (

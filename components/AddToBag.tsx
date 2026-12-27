@@ -16,7 +16,7 @@ export default function AddToBag({ product, className = "", onLeaf = false }: Pr
     <div
       role="group"
       aria-label={`${product.name} in your bag`}
-      className={`flex h-11 shrink-0 items-center justify-end overflow-hidden rounded-full transition-[width,background-color] duration-300 ease-out ${qty ? "w-[6.75rem]" : "w-11"} ${qty ? (onLeaf ? "bg-paper/15" : "bg-leaf/10") : ""} ${className}`}
+      className={`flex h-11 shrink-0 items-center justify-end overflow-hidden rounded-full max-sm:rounded-none transition-[width,background-color] duration-300 ease-out ${qty ? "w-[6.75rem]" : "w-11"} ${qty ? (onLeaf ? "bg-paper/15" : "bg-leaf/10") : ""} ${className}`}
     >
       {qty > 0 && (
         <>
@@ -27,7 +27,7 @@ export default function AddToBag({ product, className = "", onLeaf = false }: Pr
               if (qty === 1) plus.current?.focus({ preventScroll: true });
               bag.set(product.slug, qty - 1);
             }}
-            className="grid h-11 w-9 shrink-0 place-items-center rounded-full"
+            className="grid h-11 w-9 shrink-0 place-items-center rounded-full max-sm:rounded-none"
           >
             <Minus size={16} aria-hidden />
           </button>
@@ -43,7 +43,7 @@ export default function AddToBag({ product, className = "", onLeaf = false }: Pr
         aria-label={qty ? "One more" : `Add ${product.name} to bag`}
         disabled={qty >= shop.maxQty}
         onClick={() => bag.add(product.slug)}
-        className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-200 active:scale-95 disabled:opacity-40 ${onLeaf ? "bg-paper text-leaf hover:bg-white" : "bg-leaf text-paper hover:bg-leaf-deep"}`}
+        className={`grid h-11 w-11 shrink-0 place-items-center rounded-full max-sm:rounded-none transition-[background-color,transform] duration-200 active:scale-95 disabled:opacity-40 ${onLeaf ? "bg-paper text-leaf hover:bg-white" : "bg-leaf text-paper hover:bg-leaf-deep"}`}
       >
         <Plus size={19} strokeWidth={2.2} aria-hidden />
       </button>
@@ -60,7 +60,7 @@ export function AddToBagWide({ product, className = "" }: Props) {
     if (refocus.current) box.current?.querySelector<HTMLButtonElement>(`[data-k=${refocus.current}]`)?.focus({ preventScroll: true });
     refocus.current = null;
   }, [qty]);
-  const step = "grid h-full w-12 shrink-0 place-items-center rounded-full transition-colors hover:bg-shell disabled:opacity-35";
+  const step = "grid h-full w-12 shrink-0 place-items-center rounded-full max-sm:rounded-none transition-colors sm:hover:bg-shell disabled:opacity-35";
   return (
     <div ref={box} className={className}>
       {qty === 0 ? (
@@ -72,12 +72,12 @@ export function AddToBagWide({ product, className = "" }: Props) {
             refocus.current = "plus";
             bag.add(product.slug);
           }}
-          className="btn btn-leaf w-full"
+          className="btn btn-leaf w-full max-sm:bg-white max-sm:text-ink max-sm:hover:bg-white"
         >
           <Plus size={18} strokeWidth={2.2} aria-hidden /> Bag
         </button>
       ) : (
-        <div role="group" aria-label={`${product.name} in your bag`} className="flex h-12 w-full items-center justify-between rounded-full border border-leaf">
+        <div role="group" aria-label={`${product.name} in your bag`} className="flex h-12 w-full items-center justify-between rounded-full max-sm:rounded-none border border-leaf max-sm:border-white">
           <button
             type="button"
             aria-label="One less"
