@@ -51,12 +51,12 @@ export default function Film() {
 
   return (
     <section aria-label="Our products in motion" className="on-leaf bg-ink text-paper">
-      <div className="relative aspect-[3/4] overflow-hidden sm:hidden">
+      <div className="relative aspect-[3/4] max-sm:aspect-[4/5.6] overflow-hidden sm:hidden">
         <Clip name="film" paused={paused} onTime={(t) => setN(CUES.reduce((k, c, i) => (t >= c ? i : k), 0))} className="absolute inset-0 h-full w-full object-cover" />
-        <Link href={`/products/${now.slug}`} className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 via-transparent p-5">
-          <span key={now.slug} className="flex items-center gap-2 font-display text-[1.375rem] leading-tight [animation:appear_250ms_ease-out_both]">
-            {now.short}
-            <ArrowRight size={18} aria-hidden />
+        <Link href={`/products/${now.slug}`} className="absolute inset-0 flex items-end bg-gradient-to-t from-black/80 via-transparent p-5 pb-7">
+          <span key={now.slug} className="w-full [animation:appear_250ms_ease-out_both]">
+            <span className="shout block [--shout:3rem]">{now.short}</span>
+            <span className="mt-5 grid h-[3.125rem] w-1/2 place-items-center bg-white text-[0.9375rem] font-bold text-ink">Shop now</span>
           </span>
         </Link>
       </div>

@@ -37,10 +37,10 @@ const SCENE: Record<string, { height: number; panel: string; pieces: Piece[] }> 
 export function ProductCard({ p, className = "" }: { p: Product; className?: string }) {
   const scene = SCENE[p.slug];
   return (
-    <li className={`flex flex-col group overflow-hidden rounded-[1.25rem] bg-white shadow-[0_1px_2px_rgba(22,32,27,0.05),0_14px_30px_-22px_rgba(22,32,27,0.35)] ring-1 ring-ink/[0.06] transition-shadow duration-300 hover:shadow-[0_26px_48px_-26px_rgba(15,74,54,0.5)] sm:rounded-[1.75rem] ${className}`}>
+    <li className={`flex flex-col group overflow-hidden rounded-[1.25rem] max-sm:rounded-none bg-white shadow-[0_1px_2px_rgba(22,32,27,0.05),0_14px_30px_-22px_rgba(22,32,27,0.35)] ring-1 ring-ink/[0.06] transition-shadow duration-300 hover:shadow-[0_26px_48px_-26px_rgba(15,74,54,0.5)] sm:rounded-[1.75rem] ${className}`}>
       <Link href={`/products/${p.slug}`} className="flex flex-1 flex-col outline-offset-[-3px]">
         <span className="relative isolate block h-[10.75rem] w-full overflow-hidden pb-2.5 pt-2.5 sm:h-[16.5rem] lg:h-[21rem] sm:pb-5 sm:pt-5" style={{ background: `radial-gradient(75% 55% at 50% 42%, rgba(255,255,255,.75), transparent), linear-gradient(${scene.panel})` }}>
-          <span className="absolute left-2.5 top-2.5 z-30 rounded-full bg-white/80 px-2 py-1 text-[0.6875rem] font-medium leading-none text-ink sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-xs">{p.size}</span>
+          <span className="absolute left-2.5 top-2.5 z-30 rounded-full max-sm:rounded-none bg-white/80 px-2 py-1 text-[0.6875rem] font-medium leading-none text-ink sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-xs">{p.size}</span>
           <span className="relative flex h-full items-end justify-center">
             {scene.pieces.map((x, i) => (
               <Image
@@ -60,12 +60,12 @@ export function ProductCard({ p, className = "" }: { p: Product; className?: str
           </span>
         </span>
         <span className="block flex-1 px-3 pt-2 sm:px-4 sm:pt-3">
-          <span className="block text-pretty text-[0.8125rem] font-medium leading-[1.3] sm:text-base">{p.name}</span>
+          <span className="bold block text-pretty max-sm:text-[0.9375rem] text-[0.8125rem] font-medium leading-[1.3] sm:text-base">{p.name}</span>
         </span>
       </Link>
       <div className="flex items-center justify-between gap-1.5 px-3 pb-2.5 pt-2 sm:px-4 sm:pb-3.5 sm:pt-2.5">
         <p className="flex flex-col gap-0 leading-none tabular-nums sm:flex-row sm:items-baseline sm:gap-1.5">
-          <span className="text-base font-semibold leading-none text-leaf sm:text-lg sm:leading-none">{inr(p.price)}</span>
+          <span className="bold text-base max-sm:text-[1.0625rem] font-semibold leading-none text-leaf sm:text-lg sm:leading-none">{inr(p.price)}</span>
           {p.mrp && p.mrp > p.price && <s aria-label={`MRP ${inr(p.mrp)}`} className="text-xs leading-none text-stone/75 sm:text-sm sm:leading-none">{inr(p.mrp)}</s>}
         </p>
         <CartPill product={{ slug: p.slug, name: p.name }} />
@@ -77,7 +77,7 @@ export function ProductCard({ p, className = "" }: { p: Product; className?: str
 export default function Range() {
   return (
     <section id="range" className="wrap pb-12 pt-12 lg:pb-16 lg:pt-20">
-      <h2 className="mb-5 text-center font-display text-[1.625rem] leading-tight text-leaf sm:text-[2rem] lg:mb-8 lg:text-[2.375rem]">Our Products</h2>
+      <h2 className="shout mb-5 text-center font-display text-[1.625rem] leading-tight text-leaf max-sm:mb-6 max-sm:text-ink sm:text-[2rem] lg:mb-8 lg:text-[2.375rem]">Our Products</h2>
       <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {products.map((p) => (
           <ProductCard key={p.slug} p={p} />

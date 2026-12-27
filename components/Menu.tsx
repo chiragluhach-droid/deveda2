@@ -26,7 +26,7 @@ export default function Menu() {
           {products.map((p) => (
             <li key={p.slug} className="border-b border-line">
               <Link href={`/products/${p.slug}`} onClick={close} className="flex items-center justify-between gap-4 py-4">
-                <span className="font-display text-[1.375rem] leading-tight text-leaf">{p.short}</span>
+                <span className="bold font-display text-[1.375rem] leading-tight text-ink">{p.short}</span>
                 <span className="flex items-center gap-3 tabular-nums text-stone">
                   {inr(p.price)}
                   <ArrowRight size={17} aria-hidden />

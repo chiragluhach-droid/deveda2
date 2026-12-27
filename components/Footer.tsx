@@ -19,16 +19,16 @@ export default function Footer() {
         <div className="flex flex-col items-center text-center">
           <Link href="/" aria-label="Dé Veda, home" className="flex flex-col items-center">
             <span aria-hidden className="emblem h-20 w-[5.65rem] text-foil lg:h-24 lg:w-[6.8rem]" />
-            <span aria-hidden className="mt-3 font-display text-[1.75rem] leading-none tracking-[0.08em] lg:text-[2.125rem]">
+            <span aria-hidden className="shout mt-3 font-display text-[1.75rem] leading-none tracking-[0.08em] lg:text-[2.125rem]">
               DÉ VEDA
             </span>
           </Link>
-          <p className="mt-3 font-display text-base text-foil lg:text-lg">{shop.tagline}</p>
+          <p className="bold mt-3 font-display text-base text-foil lg:text-lg">{shop.tagline}</p>
         </div>
 
         <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-7 border-t border-paper/15 pt-7 text-[0.9375rem] sm:grid-cols-3 lg:mt-10 lg:pt-9">
           <nav aria-labelledby="f-products">
-            <h2 id="f-products" className="font-display text-lg">
+            <h2 id="f-products" className="bold font-display text-lg">
               Products
             </h2>
             <ul className="mt-3 space-y-2.5">
@@ -42,7 +42,7 @@ export default function Footer() {
             </ul>
           </nav>
           <nav aria-labelledby="f-help">
-            <h2 id="f-help" className="font-display text-lg">
+            <h2 id="f-help" className="bold font-display text-lg">
               Help
             </h2>
             <ul className="mt-3 space-y-2.5">
@@ -66,7 +66,7 @@ export default function Footer() {
             </ul>
           </nav>
           <div className="col-span-2 sm:col-span-1">
-            <h2 className="font-display text-lg">Good to know</h2>
+            <h2 className="bold font-display text-lg">Good to know</h2>
             <p className="mt-3 text-pretty leading-relaxed text-paper/80">These are wellness products, not medicines. If you are pregnant, nursing or on medication, ask your doctor first.</p>
           </div>
         </div>

@@ -245,3 +245,31 @@ dialog.sheet[open]::backdrop {
     animation: none !important;
   }
 }
+
+/* ───────── Phones: every section speaks like the hero ───────── */
+@media (max-width: 639.98px) {
+  body {
+    font-family: var(--font-albert), system-ui, sans-serif;
+  }
+  .shout {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: var(--shout, 4rem);
+    font-weight: 800;
+    font-stretch: 88%;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .bold {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-weight: 700;
+    font-stretch: 90%;
+    letter-spacing: -0.01em;
+  }
+  /* the hero's low green and gold light, on black */
+  .glow {
+    color: #fff;
+    background: radial-gradient(60% 9rem at 22% 100%, rgba(20, 110, 76, 0.75), transparent), radial-gradient(60% 8rem at 82% 100%, rgba(205, 140, 40, 0.55), transparent), #0b0d0c;
+  }
+}

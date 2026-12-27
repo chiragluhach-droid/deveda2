@@ -107,7 +107,7 @@ export function CartPill({ product, className = "" }: Props) {
   const qty = useBag().qtyOf(product.slug);
   const main = useRef<HTMLButtonElement>(null);
   return (
-    <div role="group" aria-label={`${product.name} in your bag`} className={`flex h-8 shrink-0 items-center overflow-hidden rounded-full border-[1.5px] border-leaf text-leaf sm:h-9 ${className}`}>
+    <div role="group" aria-label={`${product.name} in your bag`} className={`flex h-8 shrink-0 items-center overflow-hidden rounded-full max-sm:rounded-none border-[1.5px] border-leaf text-leaf sm:h-9 ${className}`}>
       {qty > 0 && (
         <>
           <button
