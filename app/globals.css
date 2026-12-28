@@ -70,6 +70,27 @@
   -webkit-mask: url("/brand/emblem.png") center / contain no-repeat;
 }
 
+/* The header logo: the tree sways from its roots, as if in a light breeze. */
+.logo-tree {
+  transform-origin: 50% 100%;
+  animation: logo-breeze 6s ease-in-out infinite;
+}
+@keyframes logo-breeze {
+  0%,
+  100% {
+    transform: skewX(0);
+  }
+  30% {
+    transform: skewX(-5deg);
+  }
+  50% {
+    transform: skewX(1.5deg);
+  }
+  72% {
+    transform: skewX(-3deg);
+  }
+}
+
 /* Soft contact shadow, so cut-out products stand on something. */
 .standing::after {
   content: "";
