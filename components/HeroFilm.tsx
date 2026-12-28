@@ -1,25 +1,44 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /** The phone hero: one film from the berry to the people who use it, filling the screen behind the header. */
 export default function HeroFilm() {
   const film = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const el = film.current;
     if (!el || !window.matchMedia("(max-width: 639.98px)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return el.pause();
     el.muted = true; // React leaves this off the first HTML, and phones only autoplay muted video
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? void el.play().catch(() => {}) : el.pause()));
+    // iPhones in Low Power Mode refuse to autoplay and draw a play button on the video. The film stays
+    // invisible over its still until it really plays, and the first tap anywhere starts it.
+    let seen = false;
+    const play = () => {
+      if (seen) el.play().then(() => setPlaying(true), (e) => e?.name === "NotAllowedError" && setPlaying(false));
+    };
+    const tap = () => el.paused && play();
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (seen) play();
+      else el.pause();
+    });
     io.observe(el);
-    return () => io.disconnect();
+    document.addEventListener("touchend", tap, { passive: true });
+    document.addEventListener("click", tap);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("touchend", tap);
+      document.removeEventListener("click", tap);
+    };
   }, []);
 
   return (
     <section aria-label="Dé Veda" className="on-leaf relative isolate flex h-[calc(100svh-2.375rem)] max-h-[54rem] min-h-[30rem] flex-col justify-end overflow-hidden bg-[#141A1C] text-white sm:hidden">
-      <video ref={film} poster="/video/hero-phone-16.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden tabIndex={-1} className="absolute inset-0 -z-20 h-full w-full object-cover">
+      <div aria-hidden className="absolute inset-0 -z-20 bg-[url(/video/hero-phone-16.jpg)] bg-cover bg-center" />
+      <video ref={film} autoPlay muted loop playsInline preload="auto" aria-hidden tabIndex={-1} className={`absolute inset-0 -z-20 h-full w-full object-cover ${playing ? "" : "opacity-0"}`}>
         <source src="/video/hero-phone-16.mp4" type="video/mp4" media="(max-width: 639.98px)" />
       </video>
       {/* dark where the header and words sit, with a low green and gold glow along the bottom */}

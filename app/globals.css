@@ -304,3 +304,9 @@ body:has([data-bag-bar]) .foot {
     padding: 2rem 1.25rem 1.75rem;
   }
 }
+
+/* iPhones in Low Power Mode draw their own play button on videos that may not autoplay. */
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
