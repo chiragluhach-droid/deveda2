@@ -47,6 +47,11 @@ export default function Footer() {
             </h2>
             <ul className="mt-3 space-y-2.5">
               <li>
+                <Link href="/story" className={link}>
+                  Our story
+                </Link>
+              </li>
+              <li>
                 <Link href="/orders" className={link}>
                   Your orders
                 </Link>

@@ -36,6 +36,9 @@ export default function Menu() {
           ))}
         </ul>
         <div className="mt-6 flex gap-7 text-[0.9375rem] font-medium">
+          <Link href="/story" onClick={close}>
+            Our story
+          </Link>
           <Link href="/#how-to-use" onClick={close}>
             How to use
           </Link>

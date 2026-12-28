@@ -19,9 +19,9 @@ export default function Header() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
-  // On phones the home and product pages open on a picture that runs up behind the header.
+  // On phones the home, story and product pages open on a picture that runs up behind the header.
   const path = usePathname();
-  const home = path === "/" || path.startsWith("/products/");
+  const home = path === "/" || path === "/story" || path.startsWith("/products/");
   const clear = home && !lifted;
 
   return (
@@ -47,6 +47,9 @@ export default function Header() {
           </Link>
           <Link href="/products/hair-oil" className="link decoration-transparent">
             Hair oil
+          </Link>
+          <Link href="/story" className="link hidden decoration-transparent lg:inline">
+            Our story
           </Link>
           <Link href="/orders" className="link decoration-transparent">
             Your orders
